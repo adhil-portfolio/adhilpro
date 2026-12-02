@@ -1,1 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ihyaul Uloom | Designer, Developer & Multilingual Writer</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+    <!-- Background Ambient Glow -->
+    <div class="ambient-glow"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">IU<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Selected Work</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+            </ul>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="about">
+        <div class="container hero-grid">
+            <div class="hero-content fade-in">
+                <div class="badge">
+                    <span class="dot"></span> Available for Creative & Web Projects
+                </div>
+                <h1>Crafting Digital Experiences & <span>Visual Identities.</span></h1>
+                <p class="hero-bio">
+                    Hi, I'm <strong>Ihyaul Uloom</strong> — a multidisciplinary Graphic Designer, Web Developer, and Multilingual Writer based in Kerala. Co-leading <strong>Fann Creates</strong> & <strong>munuweaaa</strong>, blending minimalist vector aesthetics with modern web architecture.
+                </p>
+                <div class="hero-actions">
+                    <a href="#work" class="btn btn-primary">Explore Portfolio <i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>3+</h3>
+                        <p>Languages (EN / ML / AR)</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Web & UI</h3>
+                        <p>Firebase & PWA Portals</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Brand</h3>
+                        <p>Vector & Typography</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card fade-in">
+                <div class="profile-frame">
+                    <!-- നിങ്ങളുടെ ഫോട്ടോ assets/profile.jpg എന്ന പേരിൽ ഇടുക -->
+                    <img src="assets/profile.jpg" alt="Ihyaul Uloom" onerror="this.src='https://via.placeholder.com/450x550/13151A/D4AF37?text=Your+Photo+Here'">
+                    <div class="profile-overlay">
+                        <span class="brand-tag">Fann Creates • munuweaaa</span>
+                        <h4>Ihyaul Uloom</h4>
+                        <p>BCA Undergrad • Designer & Dev</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Selected Work Section (Filterable Bento Grid) -->
+    <section class="work-section" id="work">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="subtitle">PORTFOLIO</span>
+                    <h2>Selected Works & <span>Projects</span></h2>
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="web">Web & Tech</button>
+                    <button class="filter-btn" data-filter="design">Brand & Design</button>
+                    <button class="filter-btn" data-filter="writing">Writing & Media</button>
+                </div>
+            </div>
+
+            <div class="bento-grid">
+                <!-- Project 1: Web (Featured Large Card) -->
+                <div class="bento-card featured" data-category="web">
+                    <div class="card-image">
+                        <!-- സ്ക്രീൻഷോട്ട് assets/bahja-web.jpg എന്ന പേരിൽ ഇടുക -->
+                        <img src="assets/bahja-web.jpg" alt="BAHAJA-26 Web Portal" onerror="this.src='https://via.placeholder.com/800x450/13151A/00F0FF?text=BAHAJA-26+Festival+Portal'">
+                    </div>
+                    <div class="card-body">
+                        <div class="tags">
+                            <span class="tag gold">Web App</span>
+                            <span class="tag">Firebase</span>
+                            <span class="tag">PWA</span>
+                        </div>
+                        <h3>BAHAJA-26 Festival Management Portal</h3>
+                        <p>End-to-end event portal featuring team registration, automated chest numbering across four zones, a committee judging terminal, and instant result poster generation.</p>
+                        <div class="card-links">
+                            <a href="https://github.com" target="_blank"><i class="fab fa-github"></i> Source Code</a>
+                            <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Design -->
+                <div class="bento-card" data-category="design">
+                    <div class="card-image">
+                        <img src="assets/fann-brand.jpg" alt="Fann Creates Branding" onerror="this.src='https://via.placeholder.com/600x400/13151A/D4AF37?text=Fann+Creates+Visual+Identity'">
+                    </div>
+                    <div class="card-body">
+                        <div class="tags">
+                            <span class="tag gold">Branding</span>
+                            <span class="tag">Illustrator</span>
+                        </div>
+                        <h3>Fann Creates & munuweaaa Identities</h3>
+                        <p>Minimalist vector icon marks, motion-wave logos, and custom brand guidelines crafted with high-contrast luxury palettes.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3: Design (Typography) -->
+                <div class="bento-card" data-category="design">
+                    <div class="card-image">
+                        <img src="assets/typography.jpg" alt="Multilingual Typography" onerror="this.src='https://via.placeholder.com/600x400/13151A/D4AF37?text=Malayalam+%26+Arabic+Typography'">
+                    </div>
+                    <div class="card-body">
+                        <div class="tags">
+                            <span class="tag gold">Typography</span>
+                            <span class="tag">Vector Art</span>
+                        </div>
+                        <h3>Trilingual Calligraphy & Event Posters</h3>
+                        <p>Custom letterforms and festival visual identities in Malayalam, Arabic, and English for cultural & literary events.</p>
+                    </div>
+                </div>
+
+                <!-- Project 4: Web (Dashboard) -->
+                <div class="bento-card" data-category="web">
+                    <div class="card-body no-img">
+                        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="tags">
+                            <span class="tag">Live Sync</span>
+                            <span class="tag">Google Sheets</span>
+                        </div>
+                        <h3>Real-Time Event Scoreboards</h3>
+                        <p>Automated live competition dashboards integrating Google Sheets and low-code frontends for instant score synchronization without manual code edits.</p>
+                    </div>
+                </div>
+
+                <!-- Project 5: Writing & Media -->
+                <div class="bento-card" data-category="writing">
+                    <div class="card-body no-img">
+                        <div class="card-icon"><i class="fas fa-feather-alt"></i></div>
+                        <div class="tags">
+                            <span class="tag gold">Literature</span>
+                            <span class="tag">Scripts</span>
+                        </div>
+                        <h3>Poetry, Speeches & Theme Production</h3>
+                        <p>Structured English poetry, Malayalam podcast & speech scripts on technology and ecology, and trilingual festival theme song production.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise & Tools -->
+    <section class="expertise-section" id="expertise">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="subtitle">CAPABILITIES</span>
+                    <h2>Tools & <span>Expertise</span></h2>
+                </div>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <i class="fas fa-pen-nib"></i>
+                    <h4>Visual Design</h4>
+                    <p>Adobe Illustrator, Vector Illustration, Custom Typography, Brand Identity Systems, Print & Digital Posters.</p>
+                </div>
+                <div class="skill-box">
+                    <i class="fas fa-code"></i>
+                    <h4>Web Development</h4>
+                    <p>HTML5, CSS3, JavaScript, Firebase Realtime Database, GitHub Pages, Progressive Web Apps (PWA).</p>
+                </div>
+                <div class="skill-box">
+                    <i class="fas fa-language"></i>
+                    <h4>Multilingual Content</h4>
+                    <p>Creative Writing, Classical Arabic Prosody, Malayalam Oratory Scripting, English Poetry & Copywriting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <span class="subtitle">GET IN TOUCH</span>
+                <h2>Have a project or idea in mind?</h2>
+                <p>Available for brand identity design, custom web portals, and creative collaborations.</p>
+                
+                <div class="contact-links">
+                    <a href="mailto:your.email@example.com" class="btn btn-primary"><i class="fas fa-envelope"></i> Email Me</a>
+                    <a href="https://github.com/yourusername" target="_blank" class="btn btn-secondary"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://instagram.com/yourusername" target="_blank" class="btn btn-secondary"><i class="fab fa-instagram"></i> Instagram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 Ihyaul Uloom • Fann Creates. Built & Hosted on GitHub Pages.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
