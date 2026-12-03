@@ -344,15 +344,10 @@ body {
     background: var(--bg-card-hover);
 }
 
-.card-image {
-    background: #ffffff;
-    overflow: hidden;
-}
-
 .card-image img {
     width: 100%;
     height: 230px;
-    object-fit: contain;
+    object-fit: cover;
     display: block;
 }
 
