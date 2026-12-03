@@ -24,7 +24,7 @@ filterButtons.forEach(button => {
         bentoCards.forEach(card => {
             const category = card.getAttribute('data-category');
             if (filterValue === 'all' || category === filterValue) {
-                card.style.display = card.classList.contains('featured') && window.innerWidth > 900 ? 'grid' : 'block';
+                card.style.display = 'flex';
             } else {
                 card.style.display = 'none';
             }
