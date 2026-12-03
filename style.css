@@ -703,3 +703,18 @@ footer {
         font-size: 1.3rem;
     }
 }
+
+@media print {
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .reveal, .fade-up {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+    .zoom-hint, .ambient-glow, .navbar {
+        display: none !important;
+    }
+}
