@@ -35,6 +35,12 @@ body {
     background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
     pointer-events: none;
     z-index: -1;
+    animation: pulseGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(1.15); opacity: 1; }
 }
 
 .container {
@@ -141,6 +147,12 @@ body {
     height: 7px;
     background: var(--accent-gold);
     border-radius: 50%;
+    animation: blinkDot 2s infinite;
+}
+
+@keyframes blinkDot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
 }
 
 .hero h1 {
@@ -204,6 +216,7 @@ body {
 
 .btn-secondary:hover {
     border-color: var(--accent-gold);
+    transform: translateY(-2px);
 }
 
 .hero-stats {
@@ -231,6 +244,12 @@ body {
     border: 1px solid var(--border-subtle);
     background: var(--bg-card);
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.profile-frame:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.35);
 }
 
 .profile-frame img {
@@ -333,15 +352,27 @@ body {
     border: 1px solid var(--border-subtle);
     border-radius: 18px;
     overflow: hidden;
-    transition: transform 0.35s ease, border-color 0.35s ease;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     display: flex;
     flex-direction: column;
 }
 
 .bento-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
     border-color: rgba(212, 175, 55, 0.45);
     background: var(--bg-card-hover);
+    box-shadow: 0 18px 35px -12px rgba(0, 0, 0, 0.65);
+}
+
+.card-image {
+    position: relative;
+    background: #0d0f14;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.card-image.dark-contrast {
+    background: #141720;
 }
 
 .card-image img {
@@ -349,6 +380,38 @@ body {
     height: 230px;
     object-fit: cover;
     display: block;
+    transition: transform 0.45s ease;
+}
+
+.bento-card:hover .card-image img {
+    transform: scale(1.04);
+}
+
+.zoom-hint {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(9, 10, 13, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.25s ease;
+    pointer-events: none;
+}
+
+.card-image:hover .zoom-hint {
+    opacity: 1;
+    transform: scale(1);
+    color: var(--accent-gold);
+    border-color: var(--accent-gold);
 }
 
 .card-body {
@@ -402,6 +465,12 @@ body {
     border: 1px solid var(--border-subtle);
     padding: 32px;
     border-radius: 16px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.skill-box:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.35);
 }
 
 .skill-box i {
@@ -476,6 +545,120 @@ footer {
     text-decoration: none;
 }
 
+/* Subtle Entrance & Scroll Reveal Animations */
+.fade-up {
+    opacity: 0;
+    transform: translateY(22px);
+    animation: fadeUpAnim 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.15s;
+}
+
+@keyframes fadeUpAnim {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Full-Size Image Lightbox Modal */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 6, 8, 0.92);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    cursor: pointer;
+}
+
+.lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-wrapper {
+    position: relative;
+    max-width: 92vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: scale(0.92);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: default;
+}
+
+.lightbox.open .lightbox-wrapper {
+    transform: scale(1);
+}
+
+.lightbox-wrapper img {
+    max-width: 100%;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    background: #141720;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: -16px;
+    right: -16px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+    border: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s ease, background 0.2s ease;
+    z-index: 10;
+}
+
+.lightbox-close:hover {
+    transform: scale(1.1);
+    background: #e5c150;
+}
+
+.lightbox-caption {
+    margin-top: 14px;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: center;
+}
+
 @media (max-width: 992px) {
     .bento-grid, .skills-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -511,5 +694,12 @@ footer {
     }
     .menu-toggle {
         display: block;
+    }
+    .lightbox-close {
+        top: -14px;
+        right: -8px;
+        width: 34px;
+        height: 34px;
+        font-size: 1.3rem;
     }
 }
